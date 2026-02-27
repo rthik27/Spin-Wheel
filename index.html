@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #4e73df, #1cc88a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .login-box {
+            background: white;
+            padding: 40px;
+            width: 320px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .login-box h2 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #4e73df;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #2e59d9;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .login-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #4e73df;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            background: #2e59d9;
+        }
+</style>
+    </style>
+</head>
+
+<body>
+
+<div class="login-box">
+    <h2>Details</h2>
+
+    <input type="text" id="name" placeholder="Enter Your Name">
+    <input type="text" id="college" placeholder="Enter College Name">
+
+   
+   <a href="D:\Sherin1\spinwheel.html" onclick="return login()" class="login-btn">Login</a>
+
+    <div id="message"></div>
+</div>
+
+<script>
+    function login() {
+    let name = document.getElementById("name").value.trim();
+    let college = document.getElementById("college").value.trim();
+
+    if (name === "" || college === "") {
+        document.getElementById("message").innerText =
+            "Please fill all fields!";
+        document.getElementById("message").style.color = "red";
+        return false;
+    } else {
+
+        // ✅ Store in localStorage
+        localStorage.setItem("studentName", name);
+        localStorage.setItem("collegeName", college);
+
+        // Redirect to spin wheel
+        window.location.href = "spinwheel.html";
+        return false;
+    }
+}
+</script>
+
+</body>
+</html>
